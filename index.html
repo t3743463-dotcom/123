@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Заметки</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Geologica:wght@300;400;500;600&display=swap');
@@ -18,13 +18,25 @@
   --accent:#e8622a;
   --accent2:#f59e0b;
   --green:#22c55e;
+  --red:#ef4444;
   --border:rgba(0,0,0,0.08);
   --shadow-sm:0 2px 8px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.05);
   --shadow-md:0 8px 32px rgba(0,0,0,0.11),0 2px 6px rgba(0,0,0,0.07);
   --shadow-lg:0 20px 60px rgba(0,0,0,0.16),0 4px 12px rgba(0,0,0,0.09);
-  --r:14px;
-  --topbar:62px;
+  --r:16px;
+  --topbar-h:60px;
+  --bottombar-h:0px;
 }
+
+/* ── MOBILE VARS ── */
+@media(max-width:600px){
+  :root{
+    --topbar-h:56px;
+    --bottombar-h:64px;
+  }
+}
+
+html,body{height:100%;overflow:hidden;}
 
 body{
   font-family:'Geologica',sans-serif;
@@ -33,286 +45,347 @@ body{
     radial-gradient(ellipse 60% 50% at 10% 10%,rgba(232,98,42,0.07) 0,transparent 70%),
     radial-gradient(ellipse 50% 60% at 90% 90%,rgba(245,158,11,0.07) 0,transparent 70%),
     url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='16' cy='16' r='0.9' fill='%23c8bfb5' fill-opacity='0.35'/%3E%3C/svg%3E");
-  min-height:100vh;
-  overflow:hidden;
-  user-select:none;
   color:var(--ink);
+  -webkit-tap-highlight-color:transparent;
 }
 
-/* ═══════════════════════════════════════
+/* ══════════════════════════════════════════════
    TOP BAR
-═══════════════════════════════════════ */
+══════════════════════════════════════════════ */
 #topbar{
   position:fixed;top:0;left:0;right:0;
-  height:var(--topbar);
-  background:rgba(247,243,237,0.88);
-  backdrop-filter:blur(16px);
+  height:var(--topbar-h);
+  background:rgba(247,243,237,0.92);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
   border-bottom:1px solid var(--border);
   display:flex;align-items:center;
-  padding:0 20px;gap:12px;
-  z-index:1000;
+  padding:0 16px;gap:10px;
+  z-index:500;
 }
 
-#app-title{
+#app-logo{
   font-family:'Caveat',cursive;
-  font-size:26px;font-weight:700;
-  color:var(--ink);
-  letter-spacing:-0.01em;
-  white-space:nowrap;
-  flex-shrink:0;
+  font-size:24px;font-weight:700;
+  color:var(--ink);letter-spacing:-0.01em;
+  white-space:nowrap;flex-shrink:0;
+  line-height:1;
 }
-#app-title span{color:var(--accent);}
+#app-logo span{color:var(--accent);}
 
 /* Search */
 #search-wrap{
-  position:relative;flex:1;max-width:360px;
+  position:relative;flex:1;min-width:0;
 }
 #search-icon{
-  position:absolute;left:12px;top:50%;transform:translateY(-50%);
-  color:var(--ink3);pointer-events:none;
-  display:flex;align-items:center;
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  color:var(--ink3);pointer-events:none;display:flex;align-items:center;
 }
 #search-input{
-  width:100%;padding:9px 36px 9px 36px;
-  border:1.5px solid var(--border);
-  border-radius:40px;
+  width:100%;padding:8px 32px 8px 34px;
+  border:1.5px solid var(--border);border-radius:40px;
   background:var(--surface);
-  font-family:'Geologica',sans-serif;
-  font-size:14px;color:var(--ink);
-  outline:none;
-  transition:border-color .2s,box-shadow .2s;
+  font-family:'Geologica',sans-serif;font-size:14px;color:var(--ink);
+  outline:none;transition:border-color .2s,box-shadow .2s;
   box-shadow:var(--shadow-sm);
-  user-select:text;
 }
 #search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,98,42,0.12);}
 #search-input::placeholder{color:var(--ink3);}
 #search-clear{
-  position:absolute;right:10px;top:50%;transform:translateY(-50%);
-  width:20px;height:20px;border-radius:50%;
-  border:none;background:var(--ink3);color:#fff;
-  font-size:12px;cursor:pointer;
-  display:none;align-items:center;justify-content:center;
-  transition:background .15s,opacity .15s;
+  position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  width:20px;height:20px;border-radius:50%;border:none;
+  background:var(--ink3);color:#fff;font-size:11px;cursor:pointer;
+  display:none;align-items:center;justify-content:center;transition:background .15s;
 }
 #search-clear.visible{display:flex;}
 #search-clear:hover{background:var(--ink);}
 
-/* Nav tabs */
+/* Desktop nav tabs — hidden on mobile */
 #nav-tabs{
   display:flex;gap:4px;
   background:rgba(0,0,0,0.05);
-  border-radius:40px;padding:3px;
-  flex-shrink:0;
+  border-radius:40px;padding:3px;flex-shrink:0;
 }
 .nav-tab{
-  padding:6px 16px;border-radius:40px;
-  border:none;cursor:pointer;
-  font-family:'Geologica',sans-serif;
-  font-size:13px;font-weight:500;
+  padding:6px 14px;border-radius:40px;border:none;cursor:pointer;
+  font-family:'Geologica',sans-serif;font-size:13px;font-weight:500;
   color:var(--ink2);background:transparent;
-  transition:all .2s;display:flex;align-items:center;gap:6px;
-  white-space:nowrap;
+  transition:all .2s;display:flex;align-items:center;gap:5px;white-space:nowrap;
 }
-.nav-tab svg{flex-shrink:0;}
 .nav-tab.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);}
-.nav-tab .badge{
-  background:var(--accent);color:#fff;
-  font-size:10px;font-weight:600;
-  min-width:17px;height:17px;
-  border-radius:9px;padding:0 4px;
-  display:inline-flex;align-items:center;justify-content:center;
-  display:none;
+.tab-badge{
+  background:var(--accent);color:#fff;font-size:10px;font-weight:600;
+  min-width:16px;height:16px;border-radius:8px;padding:0 4px;
+  display:none;align-items:center;justify-content:center;
 }
-.nav-tab .badge.show{display:inline-flex;}
+.tab-badge.show{display:inline-flex;}
 
-/* Add note btn */
-#add-btn{
-  width:40px;height:40px;border-radius:50%;
-  border:none;background:var(--accent);color:#fff;
-  font-size:22px;cursor:pointer;
+/* Desktop add button in topbar */
+#add-btn-top{
+  width:38px;height:38px;border-radius:50%;border:none;
+  background:var(--accent);color:#fff;font-size:22px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 16px rgba(232,98,42,0.4);
-  transition:transform .2s,box-shadow .2s,background .2s;
-  flex-shrink:0;
+  box-shadow:0 3px 14px rgba(232,98,42,0.4);
+  transition:transform .2s,box-shadow .2s;flex-shrink:0;
 }
-#add-btn:hover{transform:scale(1.1) rotate(90deg);box-shadow:0 6px 24px rgba(232,98,42,0.5);}
-#add-btn:active{transform:scale(0.95) rotate(90deg);}
+#add-btn-top:hover{transform:scale(1.1) rotate(90deg);}
+#add-btn-top:active{transform:scale(0.95) rotate(90deg);}
 
-/* ═══════════════════════════════════════
+/* Hide desktop-only on mobile */
+@media(max-width:600px){
+  #nav-tabs,#add-btn-top{display:none;}
+}
+
+/* ══════════════════════════════════════════════
+   BOTTOM NAV BAR (mobile only)
+══════════════════════════════════════════════ */
+#bottombar{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;
+  height:var(--bottombar-h);
+  background:rgba(247,243,237,0.95);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  z-index:500;
+  align-items:center;justify-content:space-around;
+  padding:0 8px;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+@media(max-width:600px){
+  #bottombar{display:flex;}
+}
+
+.bottom-tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  gap:3px;border:none;background:none;cursor:pointer;
+  padding:8px 4px;color:var(--ink3);
+  font-family:'Geologica',sans-serif;font-size:10px;font-weight:500;
+  transition:color .2s;position:relative;
+}
+.bottom-tab.active{color:var(--accent);}
+.bottom-tab svg{transition:transform .2s;}
+.bottom-tab.active svg{transform:scale(1.15);}
+.bottom-tab-label{margin-top:1px;}
+.bottom-badge{
+  position:absolute;top:6px;right:calc(50% - 16px);
+  background:var(--accent);color:#fff;font-size:9px;font-weight:700;
+  min-width:14px;height:14px;border-radius:7px;padding:0 3px;
+  display:none;align-items:center;justify-content:center;
+  border:2px solid var(--bg);
+}
+.bottom-badge.show{display:inline-flex;}
+
+/* FAB (mobile add) */
+#fab{
+  display:none;
+  position:fixed;right:20px;
+  bottom:calc(var(--bottombar-h) + 16px);
+  width:56px;height:56px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:28px;
+  border:none;cursor:pointer;
+  box-shadow:0 6px 24px rgba(232,98,42,0.45);
+  align-items:center;justify-content:center;
+  transition:transform .2s,box-shadow .2s;
+  z-index:499;
+}
+#fab:active{transform:scale(0.93);}
+@media(max-width:600px){
+  #fab{display:flex;}
+}
+
+/* ══════════════════════════════════════════════
    VIEWS
-═══════════════════════════════════════ */
+══════════════════════════════════════════════ */
 .view{
   position:fixed;
-  top:var(--topbar);left:0;right:0;bottom:0;
-  transition:opacity .25s,transform .25s;
+  top:var(--topbar-h);left:0;right:0;
+  bottom:var(--bottombar-h);
+  transition:opacity .22s,transform .22s;
 }
-.view.hidden{opacity:0;pointer-events:none;transform:translateY(8px);}
+.view.hidden{opacity:0;pointer-events:none;transform:translateY(6px);}
 
-/* Board (active notes) */
-#board-view{}
+/* ── BOARD: desktop free-floating ── */
+#board-view{overflow:hidden;}
 
-/* Search highlight */
-.search-highlight{
-  background:rgba(232,98,42,0.25);
-  border-radius:2px;
-  padding:0 1px;
+/* ── BOARD: mobile scrollable feed ── */
+@media(max-width:600px){
+  #board-view{
+    overflow-y:auto;overflow-x:hidden;
+    padding:16px 14px 80px;
+    display:flex;flex-direction:column;gap:12px;
+    -webkit-overflow-scrolling:touch;
+  }
 }
 
-/* Empty states */
+/* Empty state */
 .empty-state{
   position:absolute;top:50%;left:50%;
   transform:translate(-50%,-50%);
   text-align:center;color:var(--ink3);
-  pointer-events:none;
-  transition:opacity .3s;
+  pointer-events:none;transition:opacity .3s;
+  width:220px;
 }
-.empty-state svg{width:52px;height:52px;margin-bottom:14px;opacity:0.4;}
-.empty-state h3{font-size:16px;font-weight:400;margin-bottom:4px;color:var(--ink2);}
-.empty-state p{font-size:13px;font-weight:300;}
+.empty-state svg{width:50px;height:50px;margin-bottom:12px;opacity:0.35;}
+.empty-state h3{font-size:15px;font-weight:400;margin-bottom:4px;color:var(--ink2);}
+.empty-state p{font-size:13px;font-weight:300;line-height:1.5;}
+@media(max-width:600px){
+  .empty-state{position:relative;top:auto;left:auto;transform:none;
+    margin:60px auto 0;text-align:center;}
+}
 
-/* ═══════════════════════════════════════
+/* Highlight */
+.hl{background:rgba(232,98,42,0.22);border-radius:2px;padding:0 1px;}
+
+/* ══════════════════════════════════════════════
    ARCHIVE VIEW
-═══════════════════════════════════════ */
+══════════════════════════════════════════════ */
 #archive-view{
-  padding:24px 28px;
   overflow-y:auto;
+  padding:20px 20px 24px;
+  -webkit-overflow-scrolling:touch;
 }
-#archive-view::-webkit-scrollbar{width:5px;}
-#archive-view::-webkit-scrollbar-track{background:transparent;}
-#archive-view::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.15);border-radius:3px;}
+@media(max-width:600px){
+  #archive-view{padding:14px 14px 80px;}
+}
+#archive-view::-webkit-scrollbar{width:4px;}
+#archive-view::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.13);border-radius:2px;}
 
 #archive-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:16px;
-  padding-top:4px;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:14px;
+}
+@media(max-width:600px){
+  #archive-grid{grid-template-columns:1fr;gap:10px;}
 }
 
-/* Archive card */
 .arch-card{
-  background:var(--surface);
-  border-radius:var(--r);
-  box-shadow:var(--shadow-sm);
-  overflow:hidden;
-  display:flex;flex-direction:column;
-  transition:box-shadow .2s,transform .2s;
-  opacity:0.92;
-  animation:archIn .3s cubic-bezier(0.34,1.56,0.64,1) both;
-  position:relative;
+  border-radius:var(--r);box-shadow:var(--shadow-sm);
+  overflow:hidden;display:flex;flex-direction:column;
+  animation:archIn .28s cubic-bezier(0.34,1.56,0.64,1) both;
+  opacity:0.93;transition:box-shadow .2s,transform .2s,opacity .2s;
 }
-@keyframes archIn{from{opacity:0;transform:scale(0.9) translateY(6px);}to{opacity:0.92;transform:scale(1);}}
+@keyframes archIn{from{opacity:0;transform:scale(0.9) translateY(5px);}to{opacity:0.93;transform:none;}}
 .arch-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);opacity:1;}
 
 .arch-card-header{
   height:34px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 12px;background:rgba(0,0,0,0.05);flex-shrink:0;
+  padding:0 12px;background:rgba(0,0,0,0.055);flex-shrink:0;
 }
-.arch-done-badge{
-  font-size:11px;font-weight:500;
-  color:var(--green);
+.arch-done-label{
+  font-size:11px;font-weight:500;color:var(--green);
   display:flex;align-items:center;gap:4px;
 }
-.arch-done-badge svg{flex-shrink:0;}
-.arch-date{font-size:10px;color:var(--ink3);}
+.arch-meta{font-size:10px;color:var(--ink3);}
 
 .arch-card-body{
-  padding:12px 14px 14px;
-  font-family:'Caveat',cursive;
-  font-size:17px;line-height:1.5;
-  color:var(--ink);flex:1;
-  word-break:break-word;
+  padding:10px 13px 12px;
+  font-family:'Caveat',cursive;font-size:17px;line-height:1.5;
+  color:var(--ink);word-break:break-word;white-space:pre-wrap;
+  flex:1;max-height:140px;overflow:hidden;
+  mask-image:linear-gradient(to bottom,black 65%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,black 65%,transparent 100%);
   user-select:text;
-  white-space:pre-wrap;
-  max-height:160px;overflow:hidden;
-  mask-image:linear-gradient(to bottom,black 70%,transparent 100%);
 }
-
 .arch-card-footer{
-  padding:8px 12px;
-  display:flex;align-items:center;justify-content:space-between;
-  border-top:1px solid var(--border);
+  padding:7px 11px;display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--border);flex-wrap:wrap;gap:6px;
 }
-.arch-alarm-label{
+.arch-alarm-tag{
   font-size:11px;color:var(--accent2);
-  display:flex;align-items:center;gap:4px;
+  display:flex;align-items:center;gap:3px;
 }
-.arch-restore-btn,.arch-del-btn{
+.arch-btns{display:flex;gap:4px;}
+.arch-btn{
   border:none;cursor:pointer;
-  font-family:'Geologica',sans-serif;
-  font-size:11px;font-weight:500;
-  padding:4px 10px;border-radius:20px;
-  transition:all .15s;
+  font-family:'Geologica',sans-serif;font-size:11px;font-weight:500;
+  padding:4px 10px;border-radius:20px;transition:all .15s;
 }
-.arch-restore-btn{background:rgba(34,197,94,0.1);color:#16a34a;}
-.arch-restore-btn:hover{background:rgba(34,197,94,0.2);}
-.arch-del-btn{background:rgba(220,38,38,0.08);color:#dc2626;margin-left:4px;}
-.arch-del-btn:hover{background:rgba(220,38,38,0.16);}
+.arch-btn-restore{background:rgba(34,197,94,0.1);color:#16a34a;}
+.arch-btn-restore:hover{background:rgba(34,197,94,0.2);}
+.arch-btn-del{background:rgba(239,68,68,0.09);color:var(--red);}
+.arch-btn-del:hover{background:rgba(239,68,68,0.18);}
 
-/* ═══════════════════════════════════════
-   STICKY NOTE CARD (BOARD)
-═══════════════════════════════════════ */
+/* ══════════════════════════════════════════════
+   NOTE CARD (BOARD)
+══════════════════════════════════════════════ */
 .note{
-  position:absolute;width:250px;min-height:170px;
-  border-radius:var(--r);
-  box-shadow:var(--shadow-md);
+  position:absolute;
+  width:250px;min-height:170px;
+  border-radius:var(--r);box-shadow:var(--shadow-md);
   display:flex;flex-direction:column;
   cursor:grab;
-  transition:box-shadow .2s,transform .15s,opacity .2s;
-  animation:popIn .3s cubic-bezier(0.34,1.56,0.64,1) both;
+  transition:box-shadow .2s,transform .18s,opacity .2s;
+  animation:popIn .28s cubic-bezier(0.34,1.56,0.64,1) both;
   will-change:transform;
+  touch-action:none; /* allow JS touch handling */
 }
 .note:active{cursor:grabbing;}
-.note.lifted{box-shadow:var(--shadow-lg);transform:rotate(0.4deg) scale(1.01);}
-.note.dragging{box-shadow:var(--shadow-lg);transform:rotate(2deg) scale(1.03);cursor:grabbing;transition:box-shadow .1s;}
-.note.search-dim{opacity:0.25;transform:scale(0.97);}
-.note.search-match{opacity:1 !important;transform:scale(1) !important;box-shadow:var(--shadow-lg),0 0 0 2.5px var(--accent);}
+.note.lifted{box-shadow:var(--shadow-lg);transform:rotate(0.4deg) scale(1.015);}
+.note.dragging{box-shadow:var(--shadow-lg);transform:rotate(2deg) scale(1.04);transition:box-shadow .08s;}
+.note.search-dim{opacity:0.2;transform:scale(0.97);}
+.note.search-match{opacity:1!important;box-shadow:var(--shadow-lg),0 0 0 2.5px var(--accent);}
 .note.ringing{
-  animation:ringShake .5s ease-in-out infinite !important;
-  box-shadow:0 0 0 3px var(--accent2),var(--shadow-lg) !important;
+  animation:ringShake .5s ease-in-out infinite!important;
+  box-shadow:0 0 0 3px var(--accent2),var(--shadow-lg)!important;
 }
-.note.done-exit{
-  animation:doneExit .4s cubic-bezier(0.55,0,1,0.45) forwards !important;
+.note.done-exit{animation:doneExit .38s cubic-bezier(0.55,0,1,0.45) forwards!important;}
+
+/* Mobile: cards are static flow items */
+@media(max-width:600px){
+  .note{
+    position:relative!important;
+    left:auto!important;top:auto!important;
+    width:100%!important;
+    cursor:default;
+    transform:none!important;
+    touch-action:auto;
+  }
+  .note.dragging,.note.lifted{transform:none!important;}
+  .note-resize{display:none!important;}
 }
 
-@keyframes popIn{from{opacity:0;transform:scale(0.72) translateY(12px);}to{opacity:1;transform:scale(1);}}
+@keyframes popIn{from{opacity:0;transform:scale(0.72) translateY(12px);}to{opacity:1;transform:none;}}
 @keyframes ringShake{0%,100%{transform:rotate(0) scale(1.02);}20%{transform:rotate(-3deg) scale(1.03);}40%{transform:rotate(3deg) scale(1.03);}60%{transform:rotate(-2deg) scale(1.02);}80%{transform:rotate(2deg) scale(1.02);}}
-@keyframes doneExit{0%{opacity:1;transform:scale(1);}40%{opacity:1;transform:scale(1.06);}100%{opacity:0;transform:scale(0.7) translateY(-20px);}}
+@keyframes doneExit{0%{opacity:1;transform:scale(1);}40%{opacity:1;transform:scale(1.06);}100%{opacity:0;transform:scale(0.7) translateY(-16px);}}
 
 .note-header{
-  height:40px;border-radius:var(--r) var(--r) 0 0;
+  height:42px;border-radius:var(--r) var(--r) 0 0;
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 10px;background:rgba(0,0,0,0.07);
-  flex-shrink:0;gap:6px;
+  padding:0 10px;background:rgba(0,0,0,0.07);flex-shrink:0;gap:6px;
 }
 .note-dots{display:flex;gap:5px;flex-shrink:0;}
 .note-dot{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,0.16);}
 .note-actions{display:flex;align-items:center;gap:3px;}
 
 .note-icon-btn{
-  width:26px;height:26px;border-radius:50%;border:none;
+  width:28px;height:28px;border-radius:50%;border:none;
   background:rgba(0,0,0,0.07);color:rgba(0,0,0,0.38);
   cursor:pointer;display:flex;align-items:center;justify-content:center;
-  transition:background .15s,color .15s,transform .15s;
-  flex-shrink:0;padding:0;
+  transition:background .15s,color .15s,transform .15s;flex-shrink:0;padding:0;
 }
-.note-icon-btn:hover{background:rgba(0,0,0,0.13);color:var(--ink);transform:scale(1.1);}
+@media(max-width:600px){
+  .note-icon-btn{width:32px;height:32px;}
+}
+.note-icon-btn:hover,.note-icon-btn:active{transform:scale(1.12);}
 .note-icon-btn.alarm-active{color:var(--accent2);background:rgba(245,158,11,0.15);}
-.note-icon-btn.done-btn:hover{background:rgba(34,197,94,0.18);color:#16a34a;}
-.note-icon-btn.delete-btn:hover{background:rgba(220,38,38,0.15);color:#dc2626;}
+.note-icon-btn.done-btn:hover,.note-icon-btn.done-btn:active{background:rgba(34,197,94,0.18);color:#16a34a;}
+.note-icon-btn.delete-btn:hover,.note-icon-btn.delete-btn:active{background:rgba(239,68,68,0.15);color:var(--red);}
 
-/* Alarm badge */
+/* Alarm badge strip */
 .note-alarm-badge{
   display:none;align-items:center;gap:5px;
-  padding:4px 12px 4px 10px;
-  background:rgba(245,158,11,0.10);
+  padding:4px 10px;
+  background:rgba(245,158,11,0.1);
   border-bottom:1px solid rgba(245,158,11,0.18);
   font-size:11px;font-weight:500;color:#92400e;
 }
 .note-alarm-badge.show{display:flex;}
-.note-alarm-badge-text{flex:1;font-size:11px;}
+.note-alarm-badge-text{flex:1;}
 .note-alarm-clear{
   background:none;border:none;cursor:pointer;
-  color:#b45309;font-size:14px;padding:0 0 0 4px;
+  color:#b45309;font-size:15px;padding:0 0 0 3px;
   opacity:.6;transition:opacity .15s;line-height:1;
 }
 .note-alarm-clear:hover{opacity:1;}
@@ -321,112 +394,134 @@ body{
 .note textarea{
   flex:1;border:none;outline:none;background:transparent;
   resize:none;font-family:'Caveat',cursive;
-  font-size:19px;line-height:1.55;color:var(--ink);
-  padding:12px 14px 24px;overflow:hidden;
+  font-size:19px;line-height:1.56;color:var(--ink);
+  padding:12px 14px 26px;overflow:hidden;
   cursor:text;min-height:110px;
   border-radius:0 0 var(--r) var(--r);
-  user-select:text;
+  user-select:text;-webkit-user-select:text;
+}
+@media(max-width:600px){
+  .note textarea{font-size:18px;padding:11px 13px 20px;}
 }
 .note textarea::placeholder{color:rgba(0,0,0,0.22);font-style:italic;}
 
-/* Resize */
+/* Resize handle (desktop only) */
 .note-resize{
   position:absolute;bottom:4px;right:6px;
   width:16px;height:16px;cursor:se-resize;
   opacity:0;transition:opacity .2s;
 }
-.note:hover .note-resize{opacity:0.45;}
-.note-resize svg{display:block;}
+.note:hover .note-resize{opacity:0.4;}
 
-/* Search highlight in textarea — we overlay a div */
-.note-text-display{
-  display:none;
-  font-family:'Caveat',cursive;font-size:19px;line-height:1.55;
-  color:var(--ink);padding:12px 14px 24px;
-  white-space:pre-wrap;word-break:break-word;
-  flex:1;min-height:110px;
-  border-radius:0 0 var(--r) var(--r);
-  pointer-events:none;
+/* ══════════════════════════════════════════════
+   SEARCH STATUS TOAST
+══════════════════════════════════════════════ */
+#search-toast{
+  position:fixed;bottom:calc(var(--bottombar-h) + 14px);left:50%;
+  transform:translateX(-50%);
+  background:var(--ink);color:#fff;
+  font-size:13px;font-weight:500;
+  padding:8px 18px;border-radius:40px;
+  box-shadow:var(--shadow-md);
+  opacity:0;pointer-events:none;
+  transition:opacity .22s;
+  z-index:400;white-space:nowrap;
 }
+#search-toast.show{opacity:1;}
 
-/* ═══════════════════════════════════════
-   ALARM MODAL
-═══════════════════════════════════════ */
+/* ══════════════════════════════════════════════
+   MODAL OVERLAY (alarm set)
+══════════════════════════════════════════════ */
 .modal-overlay{
   position:fixed;inset:0;
-  background:rgba(0,0,0,0.3);
-  backdrop-filter:blur(5px);
-  z-index:9000;
-  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.32);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  z-index:800;
+  display:flex;align-items:flex-end;justify-content:center;
   opacity:0;pointer-events:none;
   transition:opacity .2s;
 }
 .modal-overlay.open{opacity:1;pointer-events:all;}
 
 .modal-box{
-  background:var(--surface);border-radius:22px;
-  padding:28px;width:330px;
+  background:var(--surface);
+  border-radius:24px 24px 0 0;
+  padding:0 0 env(safe-area-inset-bottom);
+  width:100%;max-width:480px;
   box-shadow:var(--shadow-lg);
-  transform:scale(0.9) translateY(10px);
-  transition:transform .25s cubic-bezier(0.34,1.56,0.64,1);
+  transform:translateY(100%);
+  transition:transform .28s cubic-bezier(0.32,0.72,0,1);
 }
-.modal-overlay.open .modal-box{transform:scale(1) translateY(0);}
+.modal-overlay.open .modal-box{transform:translateY(0);}
+
+/* Pull handle */
+.modal-handle{
+  width:36px;height:4px;border-radius:2px;
+  background:rgba(0,0,0,0.15);
+  margin:12px auto 0;
+}
+
+.modal-inner{padding:16px 22px 28px;}
 
 .modal-title{
   font-size:16px;font-weight:500;color:var(--ink);
-  margin-bottom:5px;display:flex;align-items:center;gap:8px;
+  margin-bottom:4px;display:flex;align-items:center;gap:8px;
 }
 .modal-title svg{color:var(--accent2);flex-shrink:0;}
-.modal-sub{font-size:12px;color:var(--ink3);margin-bottom:18px;}
+.modal-sub{font-size:12px;color:var(--ink3);margin-bottom:16px;}
 
 .preset-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
 .preset-btn{
-  padding:5px 12px;border-radius:20px;
+  padding:6px 13px;border-radius:20px;
   border:1.5px solid var(--border);background:var(--bg);
   font-family:'Geologica',sans-serif;font-size:12px;font-weight:500;
   color:var(--ink2);cursor:pointer;transition:all .15s;white-space:nowrap;
 }
-.preset-btn:hover{border-color:var(--accent2);color:#d97706;background:rgba(245,158,11,0.06);}
+.preset-btn:hover,.preset-btn:active{border-color:var(--accent2);color:#d97706;background:rgba(245,158,11,0.06);}
 
-.form-row{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.form-row{display:flex;flex-direction:column;gap:5px;margin-bottom:13px;}
 .form-row label{font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;}
 .form-row input[type=date],.form-row input[type=time]{
-  width:100%;padding:10px 12px;
-  border:1.5px solid var(--border);border-radius:10px;
-  font-size:14px;font-family:'Geologica',sans-serif;
+  width:100%;padding:11px 13px;
+  border:1.5px solid var(--border);border-radius:12px;
+  font-size:15px;font-family:'Geologica',sans-serif;
   color:var(--ink);background:var(--bg);outline:none;
   transition:border-color .15s;cursor:pointer;
+  -webkit-appearance:none;
 }
 .form-row input:focus{border-color:var(--accent2);}
 
-.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px;}
+.modal-btns{display:flex;gap:8px;margin-top:6px;}
 .modal-btns button{
-  padding:9px 18px;border-radius:10px;border:none;
-  font-size:13px;font-family:'Geologica',sans-serif;font-weight:500;
-  cursor:pointer;transition:all .15s;
+  padding:11px 0;border-radius:12px;border:none;
+  font-size:14px;font-family:'Geologica',sans-serif;font-weight:500;
+  cursor:pointer;transition:all .15s;flex:1;
 }
 .btn-cancel{background:var(--bg);color:var(--ink2);}
 .btn-cancel:hover{background:#e8e4dc;}
 .btn-primary{background:var(--ink);color:#fff;}
 .btn-primary:hover{background:#333;}
-.btn-danger{background:rgba(220,38,38,0.1);color:#dc2626;}
-.btn-danger:hover{background:rgba(220,38,38,0.2);}
+.btn-danger{background:rgba(239,68,68,0.1);color:var(--red);}
+.btn-danger:hover{background:rgba(239,68,68,0.18);}
 
-/* ═══════════════════════════════════════
+/* ══════════════════════════════════════════════
    RING MODAL
-═══════════════════════════════════════ */
+══════════════════════════════════════════════ */
 #ring-overlay{
   position:fixed;inset:0;
   background:rgba(0,0,0,0.55);
   backdrop-filter:blur(10px);
-  z-index:9999;
+  -webkit-backdrop-filter:blur(10px);
+  z-index:900;
   display:flex;align-items:center;justify-content:center;
+  padding:20px;
   opacity:0;pointer-events:none;transition:opacity .3s;
 }
 #ring-overlay.open{opacity:1;pointer-events:all;}
 #ring-modal{
-  background:var(--surface);border-radius:26px;
-  padding:36px 32px 28px;width:340px;
+  background:var(--surface);border-radius:24px;
+  padding:36px 28px 28px;width:100%;max-width:340px;
   text-align:center;
   box-shadow:0 40px 100px rgba(0,0,0,0.3);
   transform:scale(0.85);
@@ -436,18 +531,18 @@ body{
 .ring-icon{
   width:68px;height:68px;background:rgba(245,158,11,0.12);
   border-radius:50%;display:flex;align-items:center;justify-content:center;
-  margin:0 auto 18px;
-  animation:ringPulse 1.1s ease-in-out infinite;
+  margin:0 auto 16px;animation:ringPulse 1.1s ease-in-out infinite;
 }
-@keyframes ringPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(245,158,11,0.4);}50%{transform:scale(1.07);box-shadow:0 0 0 14px rgba(245,158,11,0);}}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0.4);}50%{box-shadow:0 0 0 14px rgba(245,158,11,0);}}
 .ring-icon svg{color:var(--accent2);}
 #ring-modal h2{font-size:20px;font-weight:500;margin-bottom:12px;}
 #ring-preview{
   font-family:'Caveat',cursive;font-size:18px;color:var(--ink2);
   margin-bottom:8px;max-height:80px;overflow:hidden;line-height:1.5;
-  padding:10px 14px;border-radius:10px;background:var(--bg);text-align:left;
+  padding:10px 13px;border-radius:10px;background:var(--bg);text-align:left;
+  word-break:break-word;
 }
-#ring-time{font-size:12px;color:var(--ink3);margin-bottom:24px;}
+#ring-time{font-size:12px;color:var(--ink3);margin-bottom:22px;}
 .ring-btns{display:flex;gap:10px;}
 .ring-btns button{
   flex:1;padding:12px;border-radius:12px;border:none;
@@ -459,68 +554,54 @@ body{
 #ring-dismiss{background:var(--ink);color:#fff;}
 #ring-dismiss:hover{background:#333;}
 
-/* ═══════════════════════════════════════
-   SEARCH RESULTS COUNT
-═══════════════════════════════════════ */
-#search-status{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
-  background:var(--ink);color:#fff;
-  font-size:13px;font-weight:500;
-  padding:8px 18px;border-radius:40px;
-  box-shadow:var(--shadow-md);
-  opacity:0;pointer-events:none;
-  transition:opacity .25s;
-  z-index:500;white-space:nowrap;
-}
-#search-status.show{opacity:1;}
-
-/* Scrollbar */
-::-webkit-scrollbar{width:5px;}
-::-webkit-scrollbar-track{background:transparent;}
-::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.15);border-radius:3px;}
+/* scrollbar */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.13);border-radius:2px;}
 </style>
 </head>
 <body>
 
-<!-- TOP BAR -->
+<!-- ═══ TOP BAR ═══ -->
 <div id="topbar">
-  <div id="app-title">заметки<span>.</span></div>
+  <div id="app-logo">заметки<span>.</span></div>
 
   <div id="search-wrap">
     <div id="search-icon">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
     </div>
-    <input id="search-input" type="text" placeholder="Поиск заметок…" autocomplete="off">
-    <button id="search-clear" title="Очистить">×</button>
+    <input id="search-input" type="search" placeholder="Поиск…" autocomplete="off" autocorrect="off">
+    <button id="search-clear" aria-label="Очистить">×</button>
   </div>
 
+  <!-- desktop tabs -->
   <div id="nav-tabs">
     <button class="nav-tab active" data-view="board">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
       Доска
     </button>
     <button class="nav-tab" data-view="archive">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 8v13H3V8"/><path d="M23 3H1v5h22V3z"/><path d="M10 12h4"/></svg>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 8v13H3V8"/><path d="M23 3H1v5h22V3z"/><path d="M10 12h4"/></svg>
       Архив
-      <span class="badge" id="archive-badge">0</span>
+      <span class="tab-badge" id="tab-archive-badge"></span>
     </button>
   </div>
 
-  <button id="add-btn" title="Новая заметка">+</button>
+  <!-- desktop add -->
+  <button id="add-btn-top" aria-label="Новая заметка">+</button>
 </div>
 
-<!-- BOARD VIEW -->
+<!-- ═══ BOARD VIEW ═══ -->
 <div class="view" id="board-view">
   <div class="empty-state" id="board-empty">
     <svg viewBox="0 0 52 52" fill="none"><rect x="8" y="8" width="36" height="36" rx="8" stroke="currentColor" stroke-width="2.2"/><line x1="26" y1="17" x2="26" y2="35" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="17" y1="26" x2="35" y2="26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-    <h3>Нет активных заметок</h3>
+    <h3>Нет заметок</h3>
     <p>Нажмите «+» чтобы создать первую</p>
   </div>
 </div>
 
-<!-- ARCHIVE VIEW -->
+<!-- ═══ ARCHIVE VIEW ═══ -->
 <div class="view hidden" id="archive-view">
-  <div class="empty-state" id="archive-empty">
+  <div class="empty-state" id="archive-empty" style="position:relative;top:auto;left:auto;transform:none;margin:60px auto 0;">
     <svg viewBox="0 0 52 52" fill="none"><path d="M44 10v26H8V10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M46 6H6v6h40V6z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M21 24h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     <h3>Архив пуст</h3>
     <p>Выполненные заметки появятся здесь</p>
@@ -528,26 +609,45 @@ body{
   <div id="archive-grid"></div>
 </div>
 
-<!-- ALARM MODAL -->
+<!-- ═══ BOTTOM NAV (mobile) ═══ -->
+<div id="bottombar">
+  <button class="bottom-tab active" data-view="board">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span class="bottom-tab-label">Доска</span>
+  </button>
+  <button class="bottom-tab" data-view="archive">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 8v13H3V8"/><path d="M23 3H1v5h22V3z"/><path d="M10 12h4"/></svg>
+    <span class="bottom-badge" id="bottom-archive-badge"></span>
+    <span class="bottom-tab-label">Архив</span>
+  </button>
+</div>
+
+<!-- ═══ FAB (mobile) ═══ -->
+<button id="fab" aria-label="Новая заметка">+</button>
+
+<!-- ═══ ALARM MODAL ═══ -->
 <div class="modal-overlay" id="alarm-overlay">
-  <div class="modal-box">
-    <div class="modal-title">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6M22 6l-3-3"/></svg>
-      Будильник-напоминание
-    </div>
-    <p class="modal-sub">Напомнит об этой заметке в выбранное время</p>
-    <div class="preset-grid" id="alarm-presets"></div>
-    <div class="form-row"><label>Дата</label><input type="date" id="alarm-date"></div>
-    <div class="form-row"><label>Время</label><input type="time" id="alarm-time"></div>
-    <div class="modal-btns">
-      <button class="btn-danger" id="alarm-remove-btn" style="display:none">Снять</button>
-      <button class="btn-cancel" id="alarm-cancel-btn">Отмена</button>
-      <button class="btn-primary" id="alarm-save-btn">Сохранить</button>
+  <div class="modal-box" id="alarm-box">
+    <div class="modal-handle"></div>
+    <div class="modal-inner">
+      <div class="modal-title">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6M22 6l-3-3"/></svg>
+        Напоминание
+      </div>
+      <p class="modal-sub">Выберите дату и время</p>
+      <div class="preset-grid" id="alarm-presets"></div>
+      <div class="form-row"><label>Дата</label><input type="date" id="alarm-date"></div>
+      <div class="form-row"><label>Время</label><input type="time" id="alarm-time"></div>
+      <div class="modal-btns">
+        <button class="btn-danger" id="alarm-remove-btn" style="display:none;flex:0.8;">Снять</button>
+        <button class="btn-cancel" id="alarm-cancel-btn">Отмена</button>
+        <button class="btn-primary" id="alarm-save-btn">Сохранить</button>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- RING MODAL -->
+<!-- ═══ RING MODAL ═══ -->
 <div id="ring-overlay">
   <div id="ring-modal">
     <div class="ring-icon">
@@ -557,218 +657,210 @@ body{
     <div id="ring-preview"></div>
     <p id="ring-time"></p>
     <div class="ring-btns">
-      <button id="ring-snooze">⏰ +10 минут</button>
+      <button id="ring-snooze">⏰ +10 мин</button>
       <button id="ring-dismiss">✓ Понял</button>
     </div>
   </div>
 </div>
 
-<div id="search-status"></div>
+<div id="search-toast"></div>
 
 <script>
-// ─────────────────────────────────────────────────────────────────
-//  CONSTANTS & STATE
-// ─────────────────────────────────────────────────────────────────
+'use strict';
+// ═══════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════
 const COLORS = ['#fef9c3','#fce7f3','#dbeafe','#dcfce7','#ede9fe','#ffedd5','#fee2e2'];
 const PLACEHOLDERS = ['Запишите мысль…','Что нужно сделать?','Идея дня…','Важное…','Не забыть…','Идея!'];
-const PROTECTED_CLS = new Set(['note-icon-btn','done-btn','delete-btn','alarm-active','note-alarm-clear']);
 
-let zTop = 20;
-let colorIdx = 0;
-let notes   = [];   // active
-let archive = [];   // done
+let zTop = 20, colorIdx = 0;
+let notes = [], archive = [];
 let currentView = 'board';
 let searchQuery = '';
-let alarmTargetId = null;
-let ringingNoteId = null;
+let alarmTargetId = null, ringingNoteId = null;
+const isMobile = () => window.innerWidth <= 600;
 
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 //  ELEMENTS
-// ─────────────────────────────────────────────────────────────────
-const boardView    = document.getElementById('board-view');
-const archiveView  = document.getElementById('archive-view');
-const archiveGrid  = document.getElementById('archive-grid');
-const boardEmpty   = document.getElementById('board-empty');
-const archiveEmpty = document.getElementById('archive-empty');
-const addBtn       = document.getElementById('add-btn');
-const searchInput  = document.getElementById('search-input');
-const searchClear  = document.getElementById('search-clear');
-const searchStatus = document.getElementById('search-status');
-const archiveBadge = document.getElementById('archive-badge');
-const alarmOverlay = document.getElementById('alarm-overlay');
-const alarmDate    = document.getElementById('alarm-date');
-const alarmTime    = document.getElementById('alarm-time');
-const alarmPresets = document.getElementById('alarm-presets');
-const alarmRemoveBtn = document.getElementById('alarm-remove-btn');
-const ringOverlay  = document.getElementById('ring-overlay');
-const ringPreview  = document.getElementById('ring-preview');
-const ringTimeEl   = document.getElementById('ring-time');
+// ═══════════════════════════════════════════════════════════════
+const boardView     = document.getElementById('board-view');
+const archiveView   = document.getElementById('archive-view');
+const archiveGrid   = document.getElementById('archive-grid');
+const boardEmpty    = document.getElementById('board-empty');
+const archiveEmpty  = document.getElementById('archive-empty');
+const searchInput   = document.getElementById('search-input');
+const searchClear   = document.getElementById('search-clear');
+const searchToast   = document.getElementById('search-toast');
+const alarmOverlay  = document.getElementById('alarm-overlay');
+const alarmDateEl   = document.getElementById('alarm-date');
+const alarmTimeEl   = document.getElementById('alarm-time');
+const alarmPresets  = document.getElementById('alarm-presets');
+const alarmRemBtn   = document.getElementById('alarm-remove-btn');
+const ringOverlay   = document.getElementById('ring-overlay');
+const ringPreview   = document.getElementById('ring-preview');
+const ringTimeEl    = document.getElementById('ring-time');
+const tabBadge      = document.getElementById('tab-archive-badge');
+const botBadge      = document.getElementById('bottom-archive-badge');
 
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 //  STORAGE
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 function save() {
-  localStorage.setItem('sn_notes_v4', JSON.stringify(
+  localStorage.setItem('sn_notes_v5', JSON.stringify(
     notes.map(n => ({
-      id: n.id, color: n.color, alarm: n.alarm || null,
-      x: parseInt(n.el.style.left), y: parseInt(n.el.style.top),
-      w: parseInt(n.el.style.width), z: parseInt(n.el.style.zIndex),
-      text: n.el.querySelector('textarea').value,
+      id:n.id, color:n.color, alarm:n.alarm||null,
+      x:parseInt(n.el.style.left)||0, y:parseInt(n.el.style.top)||0,
+      w:parseInt(n.el.style.width)||250, z:parseInt(n.el.style.zIndex)||20,
+      text:n.el.querySelector('textarea').value,
     }))
   ));
-  localStorage.setItem('sn_archive_v4', JSON.stringify(archive));
+  localStorage.setItem('sn_archive_v5', JSON.stringify(archive));
 }
 
 function load() {
   try {
-    const raw = localStorage.getItem('sn_notes_v4');
+    const raw = localStorage.getItem('sn_notes_v5');
     if (raw) JSON.parse(raw).forEach(d => createNote(d));
   } catch(e){}
   try {
-    const raw = localStorage.getItem('sn_archive_v4');
+    const raw = localStorage.getItem('sn_archive_v5');
     if (raw) { archive = JSON.parse(raw); renderArchive(); }
   } catch(e){}
-  if (notes.length) zTop = Math.max(zTop, ...notes.map(n=>parseInt(n.el.style.zIndex)||20));
+  if (notes.length) zTop = Math.max(zTop,...notes.map(n=>parseInt(n.el.style.zIndex)||20));
 }
 
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 //  NAVIGATION
-// ─────────────────────────────────────────────────────────────────
-document.querySelectorAll('.nav-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    currentView = tab.dataset.view;
-    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    if (currentView === 'board') {
-      boardView.classList.remove('hidden');
-      archiveView.classList.add('hidden');
-      addBtn.style.display = '';
-    } else {
-      boardView.classList.add('hidden');
-      archiveView.classList.remove('hidden');
-      addBtn.style.display = 'none';
-    }
-    applySearch();
-  });
+// ═══════════════════════════════════════════════════════════════
+function switchView(v) {
+  currentView = v;
+  // desktop tabs
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view===v));
+  // mobile tabs
+  document.querySelectorAll('.bottom-tab').forEach(t => t.classList.toggle('active', t.dataset.view===v));
+
+  if (v === 'board') {
+    boardView.classList.remove('hidden');
+    archiveView.classList.add('hidden');
+    document.getElementById('fab').style.display = '';
+  } else {
+    boardView.classList.add('hidden');
+    archiveView.classList.remove('hidden');
+    document.getElementById('fab').style.display = 'none';
+    renderArchive();
+  }
+  applySearch();
+}
+
+document.querySelectorAll('.nav-tab, .bottom-tab').forEach(t => {
+  t.addEventListener('click', () => switchView(t.dataset.view));
 });
 
-function updateArchiveBadge() {
-  archiveBadge.textContent = archive.length;
-  archiveBadge.classList.toggle('show', archive.length > 0);
+function updateBadges() {
+  const n = archive.length;
+  const s = n > 0 ? String(n) : '';
+  tabBadge.textContent = s; tabBadge.classList.toggle('show', n > 0);
+  botBadge.textContent = s; botBadge.classList.toggle('show', n > 0);
 }
 
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 //  SEARCH
-// ─────────────────────────────────────────────────────────────────
-let searchTimer;
+// ═══════════════════════════════════════════════════════════════
+let searchTimer, toastTimer;
+
 searchInput.addEventListener('input', () => {
   searchQuery = searchInput.value.trim().toLowerCase();
   searchClear.classList.toggle('visible', searchQuery.length > 0);
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(applySearch, 120);
+  searchTimer = setTimeout(applySearch, 100);
 });
-searchInput.addEventListener('mousedown', e => e.stopPropagation());
-searchInput.addEventListener('click', e => e.stopPropagation());
-
+searchInput.addEventListener('touchstart', e => e.stopPropagation(), {passive:true});
 searchClear.addEventListener('click', () => {
-  searchInput.value = '';
-  searchQuery = '';
-  searchClear.classList.remove('visible');
-  applySearch();
+  searchInput.value = ''; searchQuery = '';
+  searchClear.classList.remove('visible'); applySearch();
 });
 
-function escapeRx(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-
-function highlightText(text, query) {
-  if (!query) return escapeHtml(text);
-  const rx = new RegExp(`(${escapeRx(query)})`, 'gi');
-  return escapeHtml(text).replace(rx, '<mark class="search-highlight">$1</mark>');
+function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escR(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function hlText(text, q) {
+  if (!q) return esc(text);
+  return esc(text).replace(new RegExp(`(${escR(q)})`, 'gi'), '<mark class="hl">$1</mark>');
 }
 
-function escapeHtml(t) {
-  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
-let statusTimer;
-function showStatus(msg) {
-  searchStatus.textContent = msg;
-  searchStatus.classList.add('show');
-  clearTimeout(statusTimer);
-  statusTimer = setTimeout(() => searchStatus.classList.remove('show'), 2500);
+function showToast(msg) {
+  searchToast.textContent = msg;
+  searchToast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => searchToast.classList.remove('show'), 2400);
 }
 
 function applySearch() {
   const q = searchQuery;
-
-  // Board
-  let boardMatches = 0;
+  let bMatch = 0;
   notes.forEach(n => {
-    const text = n.el.querySelector('textarea').value.toLowerCase();
-    const match = !q || text.includes(q);
-    n.el.classList.toggle('search-dim', !!q && !match);
-    n.el.classList.toggle('search-match', !!q && match);
-    if (match && q) boardMatches++;
+    const txt = n.el.querySelector('textarea').value.toLowerCase();
+    const ok = !q || txt.includes(q);
+    n.el.classList.toggle('search-dim', !!q && !ok);
+    n.el.classList.toggle('search-match', !!q && ok);
+    if (ok && q) bMatch++;
   });
 
-  // Archive
   if (currentView === 'archive') {
-    let archMatches = 0;
+    let aMatch = 0;
     document.querySelectorAll('.arch-card').forEach(card => {
-      const text = (card.dataset.text || '').toLowerCase();
-      const match = !q || text.includes(q);
-      card.style.display = match ? '' : 'none';
-      // highlight
+      const txt = (card.dataset.text||'').toLowerCase();
+      const ok = !q || txt.includes(q);
+      card.style.display = ok ? '' : 'none';
       const body = card.querySelector('.arch-card-body');
-      if (body) body.innerHTML = highlightText(card.dataset.text || '', q);
-      if (match && q) archMatches++;
+      if (body) body.innerHTML = hlText(card.dataset.text||'', q);
+      if (ok && q) aMatch++;
     });
-    if (q) showStatus(`Найдено в архиве: ${archMatches}`);
-    else searchStatus.classList.remove('show');
+    if (q) showToast(`В архиве: ${aMatch}`);
+    else searchToast.classList.remove('show');
   } else {
-    if (q && notes.length) showStatus(`Совпадений: ${boardMatches} из ${notes.length}`);
-    else searchStatus.classList.remove('show');
+    if (q && notes.length) showToast(`Найдено: ${bMatch} из ${notes.length}`);
+    else searchToast.classList.remove('show');
   }
 
-  boardEmpty.style.opacity = notes.length ? '0' : '1';
-  archiveEmpty.style.display = archive.length ? 'none' : 'block';
+  boardEmpty.style.display = notes.length ? 'none' : 'flex';
+  archiveEmpty.style.display = archive.length ? 'none' : 'flex';
 }
 
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 //  BEEP
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 function playBeep() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
     [0,220,440].forEach(ms => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
+      const o=ctx.createOscillator(), g=ctx.createGain();
       o.connect(g); g.connect(ctx.destination);
       o.type='sine'; o.frequency.value=900;
-      const t = ctx.currentTime + ms/1000;
+      const t=ctx.currentTime+ms/1000;
       g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime(0.28,t+0.02);
+      g.gain.linearRampToValueAtTime(0.25,t+0.02);
       g.gain.exponentialRampToValueAtTime(0.001,t+0.18);
-      o.start(t); o.stop(t+0.2);
+      o.start(t); o.stop(t+0.22);
     });
   } catch(e){}
 }
 
-// ─────────────────────────────────────────────────────────────────
-//  ALARM BADGE
-// ─────────────────────────────────────────────────────────────────
-function alarmMs(note) {
+// ═══════════════════════════════════════════════════════════════
+//  ALARM HELPERS
+// ═══════════════════════════════════════════════════════════════
+function getAlarmMs(note) {
   if (!note.alarm) return null;
-  return typeof note.alarm === 'number' ? note.alarm : new Date(note.alarm).getTime();
+  return typeof note.alarm==='number' ? note.alarm : new Date(note.alarm).getTime();
 }
 
 function refreshAlarmBadge(note) {
   const badge = note.el.querySelector('.note-alarm-badge');
   const txt   = note.el.querySelector('.note-alarm-badge-text');
-  const btn   = note.el.querySelector('.note-icon-btn.alarm-btn');
+  const btn   = note.el.querySelector('.alarm-btn');
   if (note.alarm) {
-    const ms = alarmMs(note);
-    const d = new Date(ms);
+    const ms=getAlarmMs(note), d=new Date(ms);
     const past = ms < Date.now();
-    txt.textContent = (past ? '⚠ ' : '') + d.toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    txt.textContent = (past?'⚠ ':'') + d.toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
     badge.classList.add('show');
     btn?.classList.add('alarm-active');
   } else {
@@ -777,233 +869,219 @@ function refreshAlarmBadge(note) {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 //  ALARM MODAL
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 function openAlarmModal(noteId) {
   alarmTargetId = noteId;
-  const note = notes.find(n => n.id === noteId);
-  const defMs = note?.alarm ? alarmMs(note) : Date.now() + 15 * 60 * 1000;
+  const note = notes.find(n=>n.id===noteId);
+  const defMs = note?.alarm ? getAlarmMs(note) : Date.now() + 15*60*1000;
   const def = new Date(defMs);
-  // Format date as YYYY-MM-DD in local time
-  const pad = n => String(n).padStart(2,'0');
-  alarmDate.value = `${def.getFullYear()}-${pad(def.getMonth()+1)}-${pad(def.getDate())}`;
-  alarmTime.value = `${pad(def.getHours())}:${pad(def.getMinutes())}`;
-  alarmRemoveBtn.style.display = note?.alarm ? '' : 'none';
+  const pad = n=>String(n).padStart(2,'0');
+  alarmDateEl.value = `${def.getFullYear()}-${pad(def.getMonth()+1)}-${pad(def.getDate())}`;
+  alarmTimeEl.value = `${pad(def.getHours())}:${pad(def.getMinutes())}`;
+  alarmRemBtn.style.display = note?.alarm ? '' : 'none';
   buildPresets();
   alarmOverlay.classList.add('open');
 }
-function closeAlarmModal() { alarmOverlay.classList.remove('open'); alarmTargetId = null; }
+function closeAlarmModal() { alarmOverlay.classList.remove('open'); alarmTargetId=null; }
 
-alarmOverlay.addEventListener('click', e => { if (e.target === alarmOverlay) closeAlarmModal(); });
+alarmOverlay.addEventListener('click', e => { if(e.target===alarmOverlay) closeAlarmModal(); });
 document.getElementById('alarm-cancel-btn').addEventListener('click', closeAlarmModal);
 
-alarmRemoveBtn.addEventListener('click', () => {
-  const note = notes.find(n => n.id === alarmTargetId);
-  if (note) { note.alarm = null; note.alarmFired = false; refreshAlarmBadge(note); save(); }
+// Swipe down to close modal on mobile
+let alarmSwipeStartY = 0;
+document.getElementById('alarm-box').addEventListener('touchstart', e => {
+  alarmSwipeStartY = e.touches[0].clientY;
+},{passive:true});
+document.getElementById('alarm-box').addEventListener('touchend', e => {
+  if (e.changedTouches[0].clientY - alarmSwipeStartY > 80) closeAlarmModal();
+},{passive:true});
+
+alarmRemBtn.addEventListener('click', () => {
+  const note=notes.find(n=>n.id===alarmTargetId);
+  if (note){note.alarm=null;note.alarmFired=false;refreshAlarmBadge(note);save();}
   closeAlarmModal();
 });
 
 document.getElementById('alarm-save-btn').addEventListener('click', () => {
-  if (!alarmDate.value || !alarmTime.value) return;
-  // Parse as LOCAL time (avoid UTC shift bug)
-  const [Y,M,D] = alarmDate.value.split('-').map(Number);
-  const [h,m]   = alarmTime.value.split(':').map(Number);
-  const dt = new Date(Y, M-1, D, h, m, 0, 0);
+  if (!alarmDateEl.value||!alarmTimeEl.value) return;
+  const [Y,M,D]=alarmDateEl.value.split('-').map(Number);
+  const [h,m]=alarmTimeEl.value.split(':').map(Number);
+  const dt=new Date(Y,M-1,D,h,m,0,0);
   if (isNaN(dt.getTime())) return;
-  const note = notes.find(n => n.id === alarmTargetId);
+  const note=notes.find(n=>n.id===alarmTargetId);
   if (!note) return;
-  note.alarm = dt.getTime(); // store as ms timestamp — no timezone ambiguity
-  note.alarmFired = false;   // always reset; let checker decide
+  note.alarm=dt.getTime();
+  note.alarmFired=false;
   refreshAlarmBadge(note); save(); closeAlarmModal();
-  // Check immediately so a near-future alarm isn't missed
   checkAlarms();
 });
 
 function buildPresets() {
-  alarmPresets.innerHTML = '';
+  alarmPresets.innerHTML='';
   [
-    ['30 мин',     () => new Date(Date.now()+30*60000)],
-    ['1 час',      () => new Date(Date.now()+60*60000)],
-    ['3 часа',     () => new Date(Date.now()+3*3600000)],
-    ['Сег. вечер', () => { const d=new Date(); d.setHours(20,0,0,0); return d; }],
-    ['Завтра утро',() => { const d=new Date(); d.setDate(d.getDate()+1); d.setHours(9,0,0,0); return d; }],
-    ['Завтра обед',() => { const d=new Date(); d.setDate(d.getDate()+1); d.setHours(13,0,0,0); return d; }],
-  ].forEach(([label, fn]) => {
-    const b = document.createElement('button');
+    ['15 мин',     ()=>new Date(Date.now()+15*60000)],
+    ['30 мин',     ()=>new Date(Date.now()+30*60000)],
+    ['1 час',      ()=>new Date(Date.now()+60*60000)],
+    ['3 часа',     ()=>new Date(Date.now()+3*3600000)],
+    ['Сег. вечер', ()=>{const d=new Date();d.setHours(20,0,0,0);return d;}],
+    ['Завтра утро', ()=>{const d=new Date();d.setDate(d.getDate()+1);d.setHours(9,0,0,0);return d;}],
+  ].forEach(([label,fn])=>{
+    const b=document.createElement('button');
     b.className='preset-btn'; b.textContent=label;
-    b.addEventListener('click', () => {
-      const d=fn(); alarmDate.value=d.toISOString().slice(0,10); alarmTime.value=d.toTimeString().slice(0,5);
+    b.addEventListener('click',()=>{
+      const d=fn(),pad=n=>String(n).padStart(2,'0');
+      alarmDateEl.value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+      alarmTimeEl.value=`${pad(d.getHours())}:${pad(d.getMinutes())}`;
     });
     alarmPresets.appendChild(b);
   });
 }
 
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 //  ALARM CHECKER
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 function checkAlarms() {
-  const now = Date.now();
+  const now=Date.now();
   for (const n of notes) {
-    if (!n.alarm || n.alarmFired) continue;
-    const noteAlarmMs = typeof n.alarm === 'number' ? n.alarm : new Date(n.alarm).getTime();
-    if (now >= noteAlarmMs) {
-      n.alarmFired = true;
-      fireAlarm(n); break;
-    }
+    if (!n.alarm||n.alarmFired) continue;
+    const ms=typeof n.alarm==='number'?n.alarm:new Date(n.alarm).getTime();
+    if (now>=ms){ n.alarmFired=true; fireAlarm(n); break; }
   }
 }
-setInterval(checkAlarms, 5000);
+setInterval(checkAlarms,5000);
 
 function fireAlarm(note) {
-  ringingNoteId = note.id;
-  ringPreview.textContent = note.el.querySelector('textarea').value.trim() || '(заметка без текста)';
-  const d = new Date(alarmMs(note));
-  ringTimeEl.textContent = d.toLocaleString('ru-RU',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  ringingNoteId=note.id;
+  ringPreview.textContent=note.el.querySelector('textarea').value.trim()||'(заметка без текста)';
+  const d=new Date(getAlarmMs(note));
+  ringTimeEl.textContent=d.toLocaleString('ru-RU',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   ringOverlay.classList.add('open');
   note.el.classList.add('ringing');
-  note.el.style.zIndex = ++zTop;
+  if (!isMobile()) note.el.style.zIndex=++zTop;
   playBeep();
-  note._beepInt = setInterval(playBeep, 3000);
+  note._beepInt=setInterval(playBeep,3000);
 }
-
 function stopRing(id) {
-  const note = notes.find(n=>n.id===id);
-  if (note) { note.el.classList.remove('ringing'); clearInterval(note._beepInt); }
-  ringOverlay.classList.remove('open');
-  ringingNoteId = null;
+  const note=notes.find(n=>n.id===id);
+  if (note){note.el.classList.remove('ringing');clearInterval(note._beepInt);}
+  ringOverlay.classList.remove('open'); ringingNoteId=null;
 }
 
-document.getElementById('ring-dismiss').addEventListener('click', () => {
-  const note = notes.find(n=>n.id===ringingNoteId);
-  if (note) { note.alarm=null; note.alarmFired=false; refreshAlarmBadge(note); save(); }
+document.getElementById('ring-dismiss').addEventListener('click',()=>{
+  const note=notes.find(n=>n.id===ringingNoteId);
+  if (note){note.alarm=null;note.alarmFired=false;refreshAlarmBadge(note);save();}
   stopRing(ringingNoteId);
 });
-document.getElementById('ring-snooze').addEventListener('click', () => {
-  const note = notes.find(n=>n.id===ringingNoteId);
-  if (note) { note.alarm=Date.now()+10*60000; note.alarmFired=false; refreshAlarmBadge(note); save(); }
+document.getElementById('ring-snooze').addEventListener('click',()=>{
+  const note=notes.find(n=>n.id===ringingNoteId);
+  if (note){note.alarm=Date.now()+10*60000;note.alarmFired=false;refreshAlarmBadge(note);save();}
   stopRing(ringingNoteId);
 });
 
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 //  ARCHIVE
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 function archiveNote(note) {
-  const text = note.el.querySelector('textarea').value;
-  const entry = {
-    id: note.id, text, color: note.color, alarm: note.alarm || null,
-    doneAt: new Date().toISOString(),
-  };
-  archive.unshift(entry);
-  // exit animation
-  note.el.classList.add('done-exit');
+  const text=note.el.querySelector('textarea').value;
+  archive.unshift({id:note.id,text,color:note.color,alarm:note.alarm||null,doneAt:new Date().toISOString()});
   clearInterval(note._beepInt);
-  setTimeout(() => {
-    note.el.remove();
-    notes = notes.filter(n=>n.id!==note.id);
-    boardEmpty.style.opacity = notes.length ? '0' : '1';
-    applySearch();
-    save();
-  }, 400);
-  renderArchive();
-  save();
-  updateArchiveBadge();
+  if (isMobile()) {
+    note.el.style.transition='opacity .3s,transform .3s';
+    note.el.style.opacity='0'; note.el.style.transform='translateX(60px) scale(0.9)';
+    setTimeout(()=>finishArchive(note),300);
+  } else {
+    note.el.classList.add('done-exit');
+    setTimeout(()=>finishArchive(note),380);
+  }
+  save(); updateBadges();
+}
+function finishArchive(note) {
+  note.el.remove();
+  notes=notes.filter(n=>n.id!==note.id);
+  boardEmpty.style.display=notes.length?'none':'flex';
+  applySearch(); save();
 }
 
 function renderArchive() {
-  archiveGrid.innerHTML = '';
-  const q = searchQuery;
-  let count = 0;
-  archive.forEach(entry => {
-    const match = !q || entry.text.toLowerCase().includes(q);
-    const card = document.createElement('div');
-    card.className = 'arch-card';
-    card.dataset.text = entry.text;
-    card.dataset.id = entry.id;
-    card.style.display = match ? '' : 'none';
-    if (match && q) count++;
-
-    const doneDate = new Date(entry.doneAt).toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
-    const alarmHtml = entry.alarm
-      ? `<span class="arch-alarm-label"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>${new Date(entry.alarm).toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`
-      : '<span></span>';
-
-    card.style.background = entry.color || '#fffdf8';
-    card.innerHTML = `
+  archiveGrid.innerHTML='';
+  const q=searchQuery;
+  archive.forEach(entry=>{
+    const match=!q||entry.text.toLowerCase().includes(q);
+    const card=document.createElement('div');
+    card.className='arch-card';
+    card.dataset.text=entry.text; card.dataset.id=entry.id;
+    card.style.display=match?'':'none';
+    card.style.background=entry.color||'#fffdf8';
+    const dDate=new Date(entry.doneAt).toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    const alHtml=entry.alarm
+      ?`<span class="arch-alarm-tag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>${new Date(typeof entry.alarm==='number'?entry.alarm:entry.alarm).toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span>`
+      :'<span></span>';
+    card.innerHTML=`
       <div class="arch-card-header">
-        <span class="arch-done-badge">
+        <span class="arch-done-label">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
           Выполнено
         </span>
-        <span class="arch-date">${doneDate}</span>
+        <span class="arch-meta">${dDate}</span>
       </div>
-      <div class="arch-card-body">${highlightText(entry.text, q)}</div>
+      <div class="arch-card-body">${hlText(entry.text,q)}</div>
       <div class="arch-card-footer">
-        ${alarmHtml}
-        <div style="display:flex;gap:4px;">
-          <button class="arch-restore-btn">↩ Вернуть</button>
-          <button class="arch-del-btn">✕</button>
+        ${alHtml}
+        <div class="arch-btns">
+          <button class="arch-btn arch-btn-restore">↩ Вернуть</button>
+          <button class="arch-btn arch-btn-del">✕</button>
         </div>
       </div>`;
-
-    card.querySelector('.arch-restore-btn').addEventListener('click', () => restoreFromArchive(entry.id));
-    card.querySelector('.arch-del-btn').addEventListener('click', () => deleteFromArchive(entry.id));
+    card.querySelector('.arch-btn-restore').addEventListener('click',()=>restoreNote(entry.id));
+    card.querySelector('.arch-btn-del').addEventListener('click',()=>deleteArchived(entry.id));
     archiveGrid.appendChild(card);
   });
-
-  archiveEmpty.style.display = archive.length ? 'none' : 'block';
-  updateArchiveBadge();
+  archiveEmpty.style.display=archive.length?'none':'flex';
+  updateBadges();
 }
 
-function restoreFromArchive(id) {
-  const idx = archive.findIndex(e=>e.id===id);
-  if (idx === -1) return;
-  const entry = archive.splice(idx, 1)[0];
-  // switch to board
-  currentView = 'board';
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view==='board'));
-  boardView.classList.remove('hidden'); archiveView.classList.add('hidden');
-  addBtn.style.display = '';
-  const vw=window.innerWidth, vh=window.innerHeight;
-  createNote({
-    id: entry.id, text: entry.text, color: entry.color, alarm: entry.alarm,
-    x: Math.random()*(vw-280)+20, y: Math.random()*(vh-240)+70,
-  });
+function restoreNote(id) {
+  const idx=archive.findIndex(e=>e.id===id); if(idx<0) return;
+  const entry=archive.splice(idx,1)[0];
+  switchView('board');
+  const vw=window.innerWidth,vh=window.innerHeight;
+  createNote({id:entry.id,text:entry.text,color:entry.color,alarm:entry.alarm,
+    x:Math.random()*(vw-290)+20, y:Math.random()*(vh-260)+70});
+  renderArchive(); save();
+}
+function deleteArchived(id) {
+  archive=archive.filter(e=>e.id!==id);
   renderArchive(); save();
 }
 
-function deleteFromArchive(id) {
-  archive = archive.filter(e=>e.id!==id);
-  renderArchive(); save();
-}
-
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 //  NOTE FACTORY
-// ─────────────────────────────────────────────────────────────────
-function createNote({ id, x, y, w, text, color, z, alarm } = {}) {
+// ═══════════════════════════════════════════════════════════════
+function createNote({id,x,y,w,text,color,z,alarm}={}) {
   const noteId    = id    || Date.now();
-  const noteColor = color || COLORS[colorIdx % COLORS.length];
+  const noteColor = color || COLORS[colorIdx%COLORS.length];
   colorIdx++;
   const vw=window.innerWidth, vh=window.innerHeight;
-  const nx = x!==undefined ? x : Math.random()*(vw-290)+20;
-  const ny = y!==undefined ? y : Math.random()*(vh-250)+70;
-  const nw = w || 250;
-  const nz = z || ++zTop;
+  const nx=x!==undefined?x:Math.random()*(vw-290)+20;
+  const ny=y!==undefined?y:Math.random()*(vh-260)+70;
+  const nw=w||250, nz=z||++zTop;
 
-  const el = document.createElement('div');
-  el.className = 'note';
-  el.style.cssText = `left:${nx}px;top:${ny}px;width:${nw}px;background:${noteColor};z-index:${nz}`;
+  const el=document.createElement('div');
+  el.className='note';
+  // Always set position styles (mobile CSS overrides with position:relative)
+  el.style.cssText=`left:${nx}px;top:${ny}px;width:${nw}px;background:${noteColor};z-index:${nz}`;
 
-  const ph = PLACEHOLDERS[Math.floor(Math.random()*PLACEHOLDERS.length)];
-
-  el.innerHTML = `
+  const ph=PLACEHOLDERS[Math.floor(Math.random()*PLACEHOLDERS.length)];
+  el.innerHTML=`
     <div class="note-header">
       <div class="note-dots"><div class="note-dot"></div><div class="note-dot"></div><div class="note-dot"></div></div>
       <div class="note-actions">
-        <button class="note-icon-btn alarm-btn" title="Будильник">
+        <button class="note-icon-btn alarm-btn" title="Напоминание">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3L2 6M22 6l-3-3"/></svg>
         </button>
-        <button class="note-icon-btn done-btn" title="Выполнено — отправить в архив">
+        <button class="note-icon-btn done-btn" title="Выполнено">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
         </button>
         <button class="note-icon-btn delete-btn" title="Удалить">
@@ -1014,10 +1092,10 @@ function createNote({ id, x, y, w, text, color, z, alarm } = {}) {
     <div class="note-alarm-badge">
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>
       <span class="note-alarm-badge-text"></span>
-      <button class="note-alarm-clear" title="Снять будильник">×</button>
+      <button class="note-alarm-clear" title="Снять">×</button>
     </div>
     <textarea placeholder="${ph}" spellcheck="false">${text||''}</textarea>
-    <div class="note-resize" title="Изменить размер">
+    <div class="note-resize">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M14 14L8 14M14 14L14 8M14 14L10 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </div>`;
 
@@ -1028,96 +1106,131 @@ function createNote({ id, x, y, w, text, color, z, alarm } = {}) {
   const doneBtn   = el.querySelector('.done-btn');
   const deleteBtn = el.querySelector('.delete-btn');
   const resizeHnd = el.querySelector('.note-resize');
-  const clearAlarm= el.querySelector('.note-alarm-clear');
+  const clearAlrm = el.querySelector('.note-alarm-clear');
 
-  const note = { id:noteId, el, color:noteColor, alarm:alarm||null, alarmFired:false };
-  // alarmFired intentionally NOT persisted; checker decides each session
+  const note={id:noteId,el,color:noteColor,alarm:alarm||null,alarmFired:false};
   notes.push(note);
   refreshAlarmBadge(note);
 
-  // Auto-resize textarea
-  function autoResize() {
-    textarea.style.height='auto';
-    textarea.style.height=textarea.scrollHeight+'px';
-    save();
+  // Auto-resize
+  function autoResize(){textarea.style.height='auto';textarea.style.height=textarea.scrollHeight+'px';save();}
+  textarea.addEventListener('input',autoResize);
+  setTimeout(autoResize,0);
+
+  // ── DESKTOP: drag via mouse ────────────────────────────────
+  let drag=false,sx,sy,ox,oy;
+
+  function isBtn(e){
+    return e.target.closest('button')||e.target.tagName==='svg'||
+           e.target.tagName==='path'||e.target.tagName==='polyline'||
+           e.target.tagName==='line'||e.target.tagName==='circle';
   }
-  textarea.addEventListener('input', autoResize);
-  setTimeout(autoResize, 0);
 
-  // Bring to front on click
-  el.addEventListener('mousedown', e => {
-    const cls = e.target.className;
-    if (typeof cls === 'string' && [...PROTECTED_CLS].some(c => cls.includes(c))) return;
-    el.style.zIndex = ++zTop;
-    el.classList.add('lifted');
-  });
-
-  // Drag via header
-  let drag=false, sx,sy,ox,oy;
-  el.querySelector('.note-header').addEventListener('mousedown', e => {
-    const cls = e.target.className;
-    if (typeof cls === 'string' && [...PROTECTED_CLS].some(c => cls.includes(c))) return;
-    if (e.target.tagName === 'BUTTON' || e.target.tagName === 'svg' || e.target.tagName === 'polyline' || e.target.tagName === 'path' || e.target.tagName === 'line' || e.target.tagName === 'circle') return;
+  el.querySelector('.note-header').addEventListener('mousedown', e=>{
+    if (isMobile()||isBtn(e)) return;
     e.preventDefault();
     drag=true; sx=e.clientX; sy=e.clientY;
     ox=parseInt(el.style.left); oy=parseInt(el.style.top);
     el.classList.add('dragging'); el.classList.remove('lifted');
   });
-  document.addEventListener('mousemove', e => {
+  document.addEventListener('mousemove', e=>{
     if (!drag) return;
     el.style.left=ox+(e.clientX-sx)+'px';
     el.style.top=oy+(e.clientY-sy)+'px';
   });
-  document.addEventListener('mouseup', () => {
+  document.addEventListener('mouseup', ()=>{
     if (!drag) return; drag=false;
     el.classList.remove('dragging'); el.classList.add('lifted'); save();
   });
 
-  // Resize
-  let res=false, rsx,rsw;
-  resizeHnd.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); res=true; rsx=e.clientX; rsw=parseInt(el.style.width); });
-  document.addEventListener('mousemove', e => { if (!res) return; el.style.width=Math.max(200,rsw+(e.clientX-rsx))+'px'; autoResize(); });
-  document.addEventListener('mouseup', () => { if (res){res=false;save();} });
+  // Bring to front (desktop)
+  el.addEventListener('mousedown', e=>{
+    if (isMobile()) return;
+    if (!isBtn(e)){el.style.zIndex=++zTop; el.classList.add('lifted');}
+  });
 
-  // Done → archive
-  doneBtn.addEventListener('click', e => { e.stopPropagation(); archiveNote(note); });
+  // ── DESKTOP: touch drag ──────────────────────────────────
+  let tdrag=false,tsx,tsy,tox,toy;
+  el.querySelector('.note-header').addEventListener('touchstart', e=>{
+    if (isMobile()||isBtn(e)) return;
+    const t=e.touches[0];
+    tdrag=true; tsx=t.clientX; tsy=t.clientY;
+    tox=parseInt(el.style.left); toy=parseInt(el.style.top);
+    el.classList.add('dragging');
+  },{passive:true});
+  document.addEventListener('touchmove', e=>{
+    if (!tdrag) return;
+    const t=e.touches[0];
+    el.style.left=tox+(t.clientX-tsx)+'px';
+    el.style.top=toy+(t.clientY-tsy)+'px';
+  },{passive:true});
+  document.addEventListener('touchend', ()=>{
+    if (!tdrag) return; tdrag=false;
+    el.classList.remove('dragging'); el.classList.add('lifted'); save();
+  });
 
-  // Delete
-  deleteBtn.addEventListener('click', e => {
+  // ── DESKTOP: resize ──────────────────────────────────────
+  let res=false,rsx,rsw;
+  resizeHnd.addEventListener('mousedown', e=>{
+    e.preventDefault(); e.stopPropagation();
+    res=true; rsx=e.clientX; rsw=parseInt(el.style.width);
+  });
+  document.addEventListener('mousemove', e=>{if(!res)return;el.style.width=Math.max(200,rsw+(e.clientX-rsx))+'px';autoResize();});
+  document.addEventListener('mouseup', ()=>{if(res){res=false;save();}});
+
+  // Buttons
+  doneBtn.addEventListener('click', e=>{e.stopPropagation();archiveNote(note);});
+  deleteBtn.addEventListener('click', e=>{
     e.stopPropagation();
     el.style.transition='opacity .2s,transform .2s';
     el.style.opacity='0'; el.style.transform='scale(0.85)';
-    setTimeout(()=>{ el.remove(); notes=notes.filter(n=>n.id!==noteId); boardEmpty.style.opacity=notes.length?'0':'1'; applySearch(); save(); }, 200);
+    setTimeout(()=>{
+      el.remove(); notes=notes.filter(n=>n.id!==noteId);
+      boardEmpty.style.display=notes.length?'none':'flex';
+      applySearch(); save();
+    },200);
+  });
+  alarmBtn.addEventListener('click', e=>{e.stopPropagation();openAlarmModal(noteId);});
+  clearAlrm.addEventListener('click', e=>{
+    e.stopPropagation(); note.alarm=null; note.alarmFired=false; refreshAlarmBadge(note); save();
   });
 
-  // Alarm
-  alarmBtn.addEventListener('click', e => { e.stopPropagation(); openAlarmModal(noteId); });
-  clearAlarm.addEventListener('click', e => { e.stopPropagation(); note.alarm=null; note.alarmFired=false; refreshAlarmBadge(note); save(); });
+  textarea.addEventListener('touchstart', e=>e.stopPropagation(),{passive:true});
+  textarea.addEventListener('input', ()=>{if(searchQuery)applySearch();});
 
-  textarea.addEventListener('mousedown', e => e.stopPropagation());
-  textarea.addEventListener('input', () => { if(searchQuery) applySearch(); });
-
-  boardEmpty.style.opacity = '0';
+  boardEmpty.style.display='none';
   applySearch();
   return note;
 }
 
-// ─────────────────────────────────────────────────────────────────
-//  ADD BUTTON
-// ─────────────────────────────────────────────────────────────────
-addBtn.addEventListener('click', () => {
-  const n = createNote();
-  setTimeout(() => n.el.querySelector('textarea').focus(), 50);
+// ═══════════════════════════════════════════════════════════════
+//  ADD NOTE
+// ═══════════════════════════════════════════════════════════════
+function addNote() {
+  const n=createNote();
+  setTimeout(()=>n.el.querySelector('textarea').focus(),60);
   save();
-});
+  // On mobile, scroll to new card
+  if (isMobile()) {
+    setTimeout(()=>n.el.scrollIntoView({behavior:'smooth',block:'start'}),80);
+  }
+}
 
-// ─────────────────────────────────────────────────────────────────
+document.getElementById('add-btn-top').addEventListener('click', addNote);
+document.getElementById('fab').addEventListener('click', addNote);
+
+// ═══════════════════════════════════════════════════════════════
 //  INIT
-// ─────────────────────────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════
 load();
-boardEmpty.style.opacity = notes.length ? '0' : '1';
-archiveEmpty.style.display = archive.length ? 'none' : 'block';
-updateArchiveBadge();
+boardEmpty.style.display = notes.length?'none':'flex';
+archiveEmpty.style.display = archive.length?'none':'flex';
+// Make empty-state flex-column centered
+[boardEmpty,archiveEmpty].forEach(e=>{
+  e.style.display=e.style.display==='flex'?'flex':'none';
+  e.style.flexDirection='column'; e.style.alignItems='center';
+});
+updateBadges();
 checkAlarms();
 </script>
 </body>
